@@ -80,11 +80,11 @@
     "package.json"
   ],
   "scripts": {
-    "create": "npm install --no-optional && npm run typedoc --options typedoc.json",
+    "create": "npm install --no-optional",
     "postinstall": "npm run build",
-    "prebuild": "mkdir -p vendor/leaflet-mapkey-icon; cp -R node_modules/leaflet-mapkey-icon/dist/ vendor/leaflet-mapkey-icon",
-    "build": "browserify index.js --standalone gp -t [ babelify --presets [@babel/preset-env] ] -o gp.js",
-    "clean": "rm -rf ./node_modules",
-    "tsc": "rm -rf ./built && tsc"
+    "prebuild": "if not exist vendor\\leaflet-mapkey-icon mkdir vendor\\leaflet-mapkey-icon && xcopy /E /I node_modules\\leaflet-mapkey-icon\\dist\\ vendor\\leaflet-mapkey-icon\\",
+    "build": "browserify index.js --standalone gp -t [ babelify --presets [@babel/preset-env] ] -x better-sqlite3 -x fs -x path -x sqlite3 -o gp.js",
+    "clean": "rmdir /S /Q node_modules",
+    "tsc": "rmdir /S /Q built && tsc"
   }
 }

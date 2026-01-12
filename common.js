@@ -69,13 +69,13 @@ const arcworldmap = L.tileLayer(
       'Source: Esri, DigitalGlobe, GeoEye, Earthstar Geographics, CNES/Airbus DS, USDA, USGS, AeroGRID, IGN, and the GIS User Community',
   },
 );
+// Add a default base layer and a simple layers control as a fallback
+osm.addTo(map);
 map.addControl(
-  L.control.basemaps({
-    basemaps: [osm, arcworldmap],
-    tileX: 0,
-    tileY: 0,
-    tileZ: 1,
-  }),
+  L.control.layers({
+    'OpenStreetMap': osm,
+    'Esri World Imagery': arcworldmap,
+  })
 );
 
 let geoPackage;
